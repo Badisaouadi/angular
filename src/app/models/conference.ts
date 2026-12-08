@@ -1,7 +1,6 @@
+///model
+
 export class Conference {
-
-
-
  id!: number;
 
  titre!: string;
@@ -21,8 +20,7 @@ export class Conference {
  category!: string;
 
  nbLikes!: number;
-
-
-
 }
+
+
 
