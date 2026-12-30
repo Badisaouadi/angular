@@ -19,11 +19,15 @@ export class ConfDetails {
   acttiveRoute=inject(ActivatedRoute)
   constructor(private acvRoute:ActivatedRoute)//activated route un servic predefenie par angular pour recuperer les parametres 
 {
-console.log(acvRoute)
-this.actv=this.acvRoute.snapshot.params['param']
-console.log(this.actv)
-console.log(this.id)
+//console.log(acvRoute)
+//this.actv=this.acvRoute.snapshot.params['param']
+//console.log(this.actv)
+//console.log(this.id)
+
+//ngOnInit(){
+  //  this.confD.set(this.confservice.getByiD(this.id()));
+//}
+effect()=>{
+  next:()=>this.confService.getByiD(this.id()).subscribe(data=>this.conf().set(data))
+  error:()=>console.error('erreur')
 }
-ngOnInit(){
-    this.confD.set(this.confservice.getByiD(this.id()));
-}}

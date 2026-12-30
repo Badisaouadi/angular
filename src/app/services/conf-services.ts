@@ -14,7 +14,21 @@ export class ConfServices {
     return this.http.get<Conference[]>(this.url);
   }
 
-  /*getByiD(id: number) {
-    return this.confList().find(conf => conf.id == id);
-  }*/
+  getByiD(id: number) {
+    return this.http.get<Conference>(this.url+"/"+id)
+    
+  }
+   addConf(conf: Conference) {
+    return this.http.post<Conference>(this.url, conf);
+  }
+
+  // Modifier une conférence
+  updateConf(id: number, conf: Conference) {
+    return this.http.put<Conference>(this.url + '/' + id, conf);
+  }
+
+  // Supprimer une conférence
+  deleteConf(id: number) {
+    return this.http.delete(this.url + '/' + id);
+  }
 }
